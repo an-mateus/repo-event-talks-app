@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BigQuery Release Notes Hub</title>
+    <meta name="description" content="Stay up-to-date with the latest Google Cloud BigQuery releases and feature updates.">
+    <!-- Google Fonts: Inter & Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons for clean iconography -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="glass-bg"></div>
+    <div class="glow-orb orb-1"></div>
+    <div class="glow-orb orb-2"></div>
+
+    <header class="app-header">
+        <div class="header-container">
+            <div class="brand">
+                <div class="logo-container">
+                    <i data-lucide="database" class="logo-icon"></i>
+                </div>
+                <div>
+                    <h1>BigQuery</h1>
+                    <p class="subtitle">Release Notes Hub</p>
+                </div>
+            </div>
+            
+            <div class="actions">
+                <button id="refresh-btn" class="btn btn-primary" title="Refresh Release Notes">
+                    <i data-lucide="refresh-cw" class="btn-icon"></i>
+                    <span>Refresh</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="app-main">
+        <!-- Search and Filters Section -->
+        <section class="filters-section">
+            <div class="search-wrapper">
+                <i data-lucide="search" class="search-icon"></i>
+                <input type="text" id="search-input" placeholder="Search updates by keyword, feature, or type...">
+            </div>
+            <div class="filter-options">
+                <span class="filter-label">Quick Filters:</span>
+                <div class="filter-tags">
+                    <button class="filter-tag active" data-filter="all">All Updates</button>
+                    <button class="filter-tag" data-filter="feature">Features</button>
+                    <button class="filter-tag" data-filter="change">Changes</button>
+                    <button class="filter-tag" data-filter="deprecated">Deprecated</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Release Notes Feed -->
+        <section class="feed-section">
+            <div id="loading-state" class="loading-state">
+                <div class="spinner-container">
+                    <div class="double-bounce1"></div>
+                    <div class="double-bounce2"></div>
+                </div>
+                <p>Fetching latest release notes from Google Cloud...</p>
+            </div>
+
+            <div id="error-state" class="error-state hidden">
+                <i data-lucide="alert-triangle" class="error-icon"></i>
+                <h3>Oops! Something went wrong</h3>
+                <p id="error-message">Could not fetch release notes at this time.</p>
+                <button id="retry-btn" class="btn btn-secondary">Try Again</button>
+            </div>
+
+            <div id="empty-state" class="empty-state hidden">
+                <i data-lucide="inbox" class="empty-icon"></i>
+                <h3>No release notes found</h3>
+                <p>Try searching for a different keyword or adjusting your filters.</p>
+            </div>
+
+            <div id="notes-container" class="notes-container">
+                <!-- Cards will be injected here by JavaScript -->
+            </div>
+        </section>
+    </main>
+
+    <!-- Floating Tweet Sharing Bar -->
+    <div id="share-bar" class="share-bar hidden">
+        <div class="share-bar-content">
+            <div class="selection-info">
+                <i data-lucide="check-square" class="selection-icon"></i>
+                <span id="selection-count">1 update selected</span>
+            </div>
+            <div class="share-actions">
+                <button id="tweet-selection-btn" class="btn btn-tweet">
+                    <i data-lucide="twitter" class="btn-icon"></i>
+                    <span>Tweet Selected Update</span>
+                </button>
+                <button id="clear-selection-btn" class="btn btn-text">
+                    Cancel
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Twitter Composer Modal/Dialog Mockup -->
+    <div id="tweet-modal" class="modal hidden">
+        <div class="modal-backdrop"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Compose Tweet</h2>
+                <button id="close-modal-btn" class="close-btn"><i data-lucide="x"></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="tweet-box-container">
+                    <div class="user-avatar-mock">BQ</div>
+                    <div class="tweet-area-wrapper">
+                        <textarea id="tweet-textarea" rows="5" maxlength="280"></textarea>
+                        <div class="char-counter"><span id="char-count">0</span>/280</div>
+                    </div>
+                </div>
+                <div class="modal-preview-box">
+                    <div class="preview-header">
+                        <span class="preview-badge">Preview</span>
+                    </div>
+                    <div id="tweet-preview-text" class="preview-content"></div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="x-direct-btn" class="btn btn-secondary">
+                    <i data-lucide="external-link" class="btn-icon"></i>
+                    <span>Post directly on X.com</span>
+                </button>
+                <button id="copy-tweet-btn" class="btn btn-primary">
+                    <i data-lucide="copy" class="btn-icon"></i>
+                    <span>Copy Text</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <footer class="app-footer">
+        <p>&copy; 2026 BigQuery Release Notes Hub. Powered by Python Flask & Vanilla Web APIs.</p>
+    </footer>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
